@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+*.so
+*.so.bak
+*.a
+*.egg-info/
+.pytest_cache/
+.claude/
+*.zip

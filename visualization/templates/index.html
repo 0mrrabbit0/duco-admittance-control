@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>阻抗控制可视化 (Flask版)</title>
+    <!-- 引入 Tailwind CSS 进行样式设计 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* 简单的 Slider 样式修复 */
+        input[type=range] {
+            -webkit-appearance: none; 
+            width: 100%; 
+            background: transparent; 
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #2563eb;
+            cursor: pointer;
+            margin-top: -6px; 
+            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #e2e8f0;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen p-4 font-sans text-slate-800">
+
+    <div class="max-w-4xl mx-auto flex flex-col gap-6">
+        <!-- Card -->
+        <div class="bg-slate-50 border border-slate-200 shadow-md rounded-lg overflow-hidden">
+            <!-- Header -->
+            <div class="bg-white border-b border-slate-100 p-6 pb-4">
+                <h1 class="text-xl font-bold text-slate-700 flex items-center gap-2">
+                    <i data-lucide="activity" class="w-6 h-6"></i>
+                    <span>阻抗控制可视化 (Python Backend)</span>
+                </h1>
+                <p class="text-sm text-slate-500 mt-1">
+                    参数发送至 Flask 后端计算 -> 前端 SVG 渲染
+                </p>
+            </div>
+
+            <!-- Content -->
+            <div class="p-6">
+                <!-- Sliders Control Panel -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 bg-white p-4 rounded-lg border border-slate-100 shadow-sm">
+                    <!-- Mass -->
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <label class="font-bold text-blue-700">质量 (M)</label>
+                            <span id="val-m" class="font-mono text-sm bg-slate-100 px-2 py-1 rounded">1.0</span>
+                        </div>
+                        <input type="range" id="input-m" min="0.1" max="5" step="0.1" value="1">
+                        <p class="text-xs text-slate-400">主导高频：影响惯性力</p>
+                    </div>
+
+                    <!-- Damping -->
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <label class="font-bold text-red-700">阻尼 (B)</label>
+                            <span id="val-b" class="font-mono text-sm bg-slate-100 px-2 py-1 rounded">1.0</span>
+                        </div>
+                        <input type="range" id="input-b" min="0" max="10" step="0.1" value="1">
+                        <p class="text-xs text-slate-400">主导共振：消耗能量</p>
+                    </div>
+
+                    <!-- Stiffness -->
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <label class="font-bold text-green-700">刚度 (K)</label>
+                            <span id="val-k" class="font-mono text-sm bg-slate-100 px-2 py-1 rounded">5.0</span>
+                        </div>
+                        <input type="range" id="input-k" min="0" max="20" step="0.5" value="5">
+                        <p class="text-xs text-slate-400">主导低频：抵抗位移</p>
+                    </div>
+                </div>
+
+                <!-- Tabs Navigation -->
+                <div class="flex space-x-1 rounded-lg bg-slate-200 p-1 mb-6 w-full">
+                    <button id="tab-btn-time" class="w-full rounded-md py-2.5 text-sm font-medium leading-5 ring-white ring-opacity-60 ring-offset-2 ring-offset-blue-400 focus:outline-none focus:ring-2 bg-white shadow text-blue-700 transition-all" onclick="switchTab('time')">
+                        1. 时域动画 & S域极点
+                    </button>
+                    <button id="tab-btn-freq" class="w-full rounded-md py-2.5 text-sm font-medium leading-5 ring-white ring-opacity-60 ring-offset-2 ring-offset-blue-400 focus:outline-none focus:ring-2 text-slate-600 hover:bg-white/[0.12] hover:text-slate-800 transition-all" onclick="switchTab('freq')">
+                        2. 频率响应 (Bode)
+                    </button>
+                </div>
+
+                <!-- Tab 1: Time & Laplace -->
+                <div id="tab-content-time" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Physics Animation -->

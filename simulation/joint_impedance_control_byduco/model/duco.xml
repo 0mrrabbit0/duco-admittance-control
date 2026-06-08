@@ -1,0 +1,63 @@
+<mujoco model="gcr3_618">
+  <compiler angle="radian" meshdir="../meshes/GCR3_618/"/>
+
+  <asset>
+    <mesh name="base_link" file="base_link.STL"/>
+    <mesh name="link_1" file="link_1.STL"/>
+    <mesh name="link_2" file="link_2.STL"/>
+    <mesh name="link_3" file="link_3.STL"/>
+    <mesh name="link_4" file="link_4.STL"/>
+    <mesh name="link_5" file="link_5.STL"/>
+    <mesh name="link_6" file="link_6.STL"/>
+  </asset>
+
+  <worldbody>
+    <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86667 0.86667 0.8902 1" mesh="base_link"/>
+    <geom type="mesh" rgba="0.86667 0.86667 0.8902 1" mesh="base_link"/>
+    <body name="link_1" pos="0 0 0.1115">
+      <inertial pos="9.5647e-06 0.0084876 0.0047728" quat="0.354031 0.611413 -0.612586 0.354365" mass="1.84" diaginertia="0.00422107 0.0040454 0.00319733"/>
+      <joint name="arm_1_joint_1" pos="0 0 0" axis="0 0 1" range="-3.14159 3.14159" actuatorfrcrange="-70 70" damping="2.0" armature="0.1" frictionloss="0.1"/>
+      <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0 0.31373 0.60392 1" mesh="link_1"/>
+      <geom type="mesh" rgba="0 0.31373 0.60392 1" mesh="link_1"/>
+      <body name="link_2" pos="0 0.113 0" quat="-0.500004 0.499998 0.500002 0.499996">
+        <inertial pos="0.11526 -4.4273e-06 0.018453" quat="0.514202 0.485266 0.483273 0.516295" mass="3.876" diaginertia="0.010454 0.0103458 0.00597142"/>
+        <joint name="arm_1_joint_2" pos="0 0 0" axis="0 0 1" range="-3.14159 3.14159" actuatorfrcrange="-70 70" damping="2.0" armature="0.1" frictionloss="0.1"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0 0.31373 0.60392 1" mesh="link_2"/>
+        <geom type="mesh" rgba="0 0.31373 0.60392 1" mesh="link_2"/>
+        <body name="link_3" pos="0.27 0 0">
+          <inertial pos="0.13802 5.4554e-07 -0.087867" quat="0.492342 0.507545 0.507502 0.492381" mass="1.756" diaginertia="0.0055999 0.00540031 0.00212339"/>
+          <joint name="arm_1_joint_3" pos="0 0 0" axis="0 0 1" range="-3.14159 3.14159" actuatorfrcrange="-34 34" damping="1.0" armature="0.05" frictionloss="0.1"/>
+          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.86667 0.86667 0.8902 1" mesh="link_3"/>
+          <geom type="mesh" rgba="0.86667 0.86667 0.8902 1" mesh="link_3"/>
+          <body name="link_4" pos="0.26 0 0" quat="0.707105 0 0 0.707108">
+            <inertial pos="-1.3825e-06 0.0055194 -0.0053949" quat="0.674485 0.212303 -0.212313 0.674478" mass="1.196" diaginertia="0.000955035 0.0009089 0.000729015"/>
+            <joint name="arm_1_joint_4" pos="0 0 0" axis="0 0 1" range="-3.14159 3.14159" actuatorfrcrange="-34 34" damping="0.5" armature="0.02" frictionloss="0.05"/>
+            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.50196 0.50196 0.50196 1" mesh="link_4"/>
+            <geom type="mesh" rgba="0.50196 0.50196 0.50196 1" mesh="link_4"/>
+            <body name="link_5" pos="0 -0.091 0" quat="0.707105 0.707108 0 0">
+              <inertial pos="1.3829e-06 -0.0055194 -0.0053949" quat="0.674485 -0.212303 0.212313 0.674478" mass="1.196" diaginertia="0.000955035 0.0009089 0.000729015"/>
+              <joint name="arm_1_joint_5" pos="0 0 0" axis="0 0 1" range="-3.14159 3.14159" actuatorfrcrange="-34 34" damping="0.5" armature="0.02" frictionloss="0.05"/>
+              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.50196 0.50196 0.50196 1" mesh="link_5"/>
+              <geom type="mesh" rgba="0.50196 0.50196 0.50196 1" mesh="link_5"/>
+              <body name="link_6" pos="0 0.101 0" quat="0.707105 -0.707108 0 0">
+                <inertial pos="2.5419e-05 0.00024153 -0.028459" quat="0.506049 0.493878 -0.51496 0.484577" mass="0.274" diaginertia="0.000338775 0.00029342 0.000293225"/>
+                <joint name="arm_1_joint_6" pos="0 0 0" axis="0 0 1" range="-3.14159 3.14593" actuatorfrcrange="-34 34" damping="0.5" armature="0.01" frictionloss="0.05"/>
+                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.79216 0.81961 0.93333 1" mesh="link_6"/>
+                <geom type="mesh" rgba="0.79216 0.81961 0.93333 1" mesh="link_6"/>
+                <site name="ee_site" pos="0 0 0" size="0.01" rgba="1 0 0 1"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name='motor1' ctrllimited="true" ctrlrange="-100 100" joint='arm_1_joint_1' gear="1"/>
+    <motor name='motor2' ctrllimited="true" ctrlrange="-100 100" joint='arm_1_joint_2' gear="1"/>
+    <motor name='motor3' ctrllimited="true" ctrlrange="-100 100" joint='arm_1_joint_3' gear="1"/>
+    <motor name='motor4' ctrllimited="true" ctrlrange="-100 100" joint='arm_1_joint_4' gear="1"/>
+    <motor name='motor5' ctrllimited="true" ctrlrange="-100 100" joint='arm_1_joint_5' gear="1"/>
+    <motor name='motor6' ctrllimited="true" ctrlrange="-100 100" joint='arm_1_joint_6' gear="1"/>
+  </actuator>
+</mujoco>
